@@ -234,7 +234,7 @@
     <p class="section-intro">Let&rsquo;s wander around and see what calls you. A bird, a child, a letter, a little color here, a little color there. Nothing needs to be finished. It&rsquo;s all one big beautiful world, waiting for you.</p>
     <div class="today-card">
       <div class="today-media">
-        <video id="todayVideo" controls autoplay muted loop playsinline preload="none" aria-label="Today's letter, gently animated">
+        <video id="todayVideo" controls autoplay muted loop playsinline preload="auto" aria-label="Today's letter, gently animated">
           Your browser can't play today's letter video, but you can still enjoy its picture in the A–Z explorer below.
         </video>
       </div>
@@ -262,7 +262,7 @@
       <aside class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-label="Letter picture" hidden>
         <button class="detail-close" id="detailClose" type="button" aria-label="Close">×</button>
         <div class="letter-media">
-          <video id="dVideo" controls autoplay muted loop playsinline preload="none" aria-label="Animated coloring page for the selected letter">
+          <video id="dVideo" controls autoplay muted loop playsinline preload="auto" aria-label="Animated coloring page for the selected letter">
             Your browser can't play this letter's animation.
           </video>
           <img id="dEarthlingImg" alt="" width="640" height="834" hidden>
@@ -546,8 +546,8 @@
     tTitle.textContent = ti.l + " is for " + ti.w;
     var ts = sayingOf(ti);
     tSaying.textContent = ts ? "“" + ts + "”" : "A little world to discover as you color.";
-    tVideo.poster = "assets/letters/letter-" + slug(ti) + ".jpg";
-    tVideo.src = "assets/letters/letter-" + slug(ti) + ".mp4";
+    tVideo.poster = "assets/letter-" + slug(ti) + ".jpg";
+    tVideo.src = "assets/letter-" + slug(ti) + ".mp4";
     tVideo.setAttribute("aria-label","Today's letter — " + ti.l + " is for " + ti.w + ", gently animated");
   }
   tVideo.load();
@@ -592,8 +592,8 @@
     pressOnly(tiles[i]);
     dImg.hidden = true;
     dVideo.hidden = false;
-    dVideo.poster = "assets/letters/letter-" + slug(item) + ".jpg";
-    dVideo.src = "assets/letters/letter-" + slug(item) + ".mp4";
+    dVideo.poster = "assets/letter-" + slug(item) + ".jpg";
+    dVideo.src = "assets/letter-" + slug(item) + ".mp4";
     dVideo.setAttribute("aria-label","Animated coloring page — " + item.l + " is for " + item.w);
     dVideo.load();
     var p = dVideo.play(); if(p && p.catch) p.catch(function(){});
@@ -619,10 +619,11 @@
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-label", item.l + " is for " + item.w + (i === todayIdx ? " — today's letter" : ""));
     var img = document.createElement("img");
-    img.src = "assets/letters/thumbs/letter-" + slug(item) + ".jpg";
+    img.src = "assets/thumb-letter-" + slug(item) + ".jpg";
+    img.onerror = function(){ img.onerror = null; img.src = "assets/letter-" + slug(item) + ".jpg"; };
     img.alt = "";
     img.width = 360; img.height = 360;
-    img.loading = "lazy"; img.decoding = "async";
+    img.loading = "eager"; img.decoding = "async";
     b.appendChild(img);
     var cap = document.createElement("span"); cap.className = "lt-caption";
     var s1 = document.createElement("span"); s1.className = "lt-letter"; s1.textContent = item.l;
@@ -674,7 +675,7 @@
     pressOnly(tile);
     dVideo.pause();
     dVideo.hidden = true;
-    dImg.src = "assets/earthlings/" + item.src + ".jpg";
+    dImg.src = "assets/earthling-" + item.src + ".jpg";
     dImg.alt = item.alt;
     dImg.hidden = false;
     dCaption.textContent = "A fellow-Earthling coloring page from the book. Two new friends visit the garden each day — come back tomorrow to meet the next pair.";
@@ -696,10 +697,10 @@
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-label", item.name + " — " + item.title + ", a fellow Earthling visiting today");
     var img = document.createElement("img");
-    img.src = "assets/earthlings/" + item.src + ".jpg";
+    img.src = "assets/earthling-" + item.src + ".jpg";
     img.alt = "";
     img.width = 640; img.height = 834;
-    img.loading = "lazy"; img.decoding = "async";
+    img.loading = "eager"; img.decoding = "async";
     b.appendChild(img);
     var cap = document.createElement("span"); cap.className = "lt-caption";
     var s1 = document.createElement("span"); s1.className = "lt-letter"; s1.textContent = item.icon;
